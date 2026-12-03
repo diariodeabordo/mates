@@ -3335,7 +3335,7 @@
       addEventListener("keydown", (e) => { if (e.key === "Escape" && !caja.hidden) cerrar(); });
 
       const aparecer = () => setTimeout(mostrar, 1200);
-      if (forzar || location.protocol === "file:") aparecer();
+      if (forzar || !/^https?:$/.test(location.protocol)) aparecer();   // abierta en el ordenador o en un visor: se muestra siempre
       else fetch(abrir.href, { method: "HEAD", cache: "no-store" })
         .then((r) => { if (r.ok) aparecer(); })
         .catch(() => {});
